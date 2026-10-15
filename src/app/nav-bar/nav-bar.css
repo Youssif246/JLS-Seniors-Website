@@ -73,7 +73,7 @@
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: clamp(14px, 2.2vw, 30px);
     align-items: center;
 }
 
@@ -81,13 +81,16 @@
     text-decoration: none;
     color: var(--text-color);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: clamp(0.92rem, 1.1vw, 1.05rem);
     transition: all 0.3s ease;
     position: relative;
-    padding: 8px 20px;
+    padding: 8px clamp(12px, 1.4vw, 20px);
     border-radius: 25px;
     background: transparent;
     border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .nav-link:hover,
@@ -103,11 +106,13 @@
 }
 
 .countdown-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
   background: rgba(200, 169, 106, 0.12);
   border: 1px solid rgba(200, 169, 106, 0.3);
+  white-space: nowrap;
 }
 
 .countdown-nav-link:hover {
@@ -116,8 +121,8 @@
 }
 
 .nav-live-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent-color, #D4AF37);
   box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
@@ -125,7 +130,7 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 992px) {
     .navbar {
         padding: 9px 0;
     }
@@ -155,7 +160,7 @@
         box-sizing: border-box;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         border-top: 1px solid rgba(200, 169, 106, 0.1);
-        gap: 15px;
+        gap: 12px;
         align-items: center;
     }
 
@@ -171,15 +176,28 @@
     }
 
     .nav-link {
-        padding: 12px 24px;
-        width: auto;
+        padding: 10px 24px;
+        width: 100%;
+        max-width: 280px;
         text-align: center;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         border-bottom: none;
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         background: rgba(200, 169, 106, 0.05);
         border-radius: 25px;
         border: 1px solid rgba(200, 169, 106, 0.15);
+    }
+
+    .countdown-nav-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px;
+        background: rgba(200, 169, 106, 0.16);
+        border: 1.5px solid rgba(200, 169, 106, 0.4);
+        font-weight: 700;
     }
 
     .logo {
