@@ -2,6 +2,7 @@
 @import "swiper/swiper-bundle.css";
 
 :root {
+  --countdown-banner-height: 42px;
   --bg-color: #FDFBF7;
   --bg-gradient: linear-gradient(135deg, #FDFBF7 0%, #FFFFFF 100%);
   --text-color: #2C3E50;
@@ -19,6 +20,12 @@
   --glass-blur: blur(10px);
 }
 
+@media (max-width: 680px) {
+  :root {
+    --countdown-banner-height: 38px;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -29,7 +36,39 @@ html,
 body {
   overflow-x: hidden;
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: calc(115px + var(--countdown-banner-height, 42px));
+}
+
+/* Global clearance protection to prevent fixed banner + navbar from covering page headers */
+.profile-page,
+.faculty-hall-page,
+.teacher-profile-page {
+  padding-top: 155px !important;
+}
+
+@media (max-width: 900px) {
+  .profile-page,
+  .faculty-hall-page,
+  .teacher-profile-page {
+    padding-top: 135px !important;
+  }
+  .students-section {
+    padding-top: 135px !important;
+  }
+  .hero {
+    padding-top: 145px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .students-section {
+    padding-top: 125px !important;
+  }
+  .profile-page,
+  .faculty-hall-page,
+  .teacher-profile-page {
+    padding-top: 125px !important;
+  }
 }
 
 html::selection {

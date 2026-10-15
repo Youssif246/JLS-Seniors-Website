@@ -1,0 +1,280 @@
+<main class="countdown-viewport" role="main">
+  <!-- Cinematic Background Photo Backdrop with Dark Overlay -->
+  <div class="hero-backdrop" aria-hidden="true">
+    <img
+      src="https://res.cloudinary.com/dievut6ka/image/upload/v1780374497/heroBackground.webp"
+      class="backdrop-image"
+      alt="JLS Graduated Seniors Celebration"
+      loading="eager"
+    />
+    <div class="backdrop-gradient-overlay"></div>
+    <div class="ambient-glow glow-top"></div>
+    <div class="ambient-glow glow-center"></div>
+    <div class="stars-backdrop"></div>
+  </div>
+
+  <div class="page-container">
+    <!-- Top Action Navigation Bar -->
+    <header class="top-nav-bar" aria-label="Countdown navigation">
+      <a routerLink="/" class="back-link" aria-label="Return to JLS Seniors Home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Back to Home</span>
+      </a>
+    </header>
+
+    @if (!isCompleted()) {
+      <!-- ======================================================== -->
+      <!-- COUNTDOWN ACTIVE HERO SECTION                            -->
+      <!-- ======================================================== -->
+      <section class="hero-section" aria-labelledby="countdown-heading">
+        <!-- Brand Badge -->
+        <div class="badge-wrapper">
+          <span class="hero-badge">
+            <span class="badge-ring" aria-hidden="true"></span>
+            JLS SENIORS '27 • OFFICIAL COUNTDOWN
+          </span>
+        </div>
+
+        <!-- Headline & Supporting Text -->
+        <h1 id="countdown-heading" class="hero-headline serif">
+          {{ config.page.headline }}
+        </h1>
+        <p class="hero-subtext">
+          {{ config.page.supportingText }}
+        </p>
+
+        <!-- Exam Indicator Label with Gold Accent Lines -->
+        <div class="exam-indicator-wrap">
+          <span class="line-deco" aria-hidden="true"></span>
+          <span class="exam-indicator">{{ config.page.secondaryLabel }}</span>
+          <span class="line-deco" aria-hidden="true"></span>
+        </div>
+
+        <!-- Oversized Cinematic Digits Grid -->
+        <div
+          class="countdown-grid"
+          role="timer"
+          aria-live="off"
+          [attr.aria-label]="days() + ' days, ' + hours() + ' hours, ' + minutes() + ' minutes, and ' + seconds() + ' seconds remaining until final examination'"
+        >
+          <!-- Days Card -->
+          <div class="countdown-card">
+            <div class="card-inner">
+              <span class="digit-number serif">{{ days() }}</span>
+              <span class="digit-label">DAYS</span>
+            </div>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-accent-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="time-colon" aria-hidden="true">:</div>
+
+          <!-- Hours Card -->
+          <div class="countdown-card">
+            <div class="card-inner">
+              <span class="digit-number serif">{{ hours() }}</span>
+              <span class="digit-label">HOURS</span>
+            </div>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-accent-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="time-colon" aria-hidden="true">:</div>
+
+          <!-- Minutes Card -->
+          <div class="countdown-card">
+            <div class="card-inner">
+              <span class="digit-number serif">{{ minutes() }}</span>
+              <span class="digit-label">MINUTES</span>
+            </div>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-accent-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="time-colon" aria-hidden="true">:</div>
+
+          <!-- Seconds Card (Gold Highlighted) -->
+          <div class="countdown-card highlight-card">
+            <div class="card-inner">
+              <span class="digit-number serif gold-digit">{{ seconds() }}</span>
+              <span class="digit-label gold-label">SECONDS</span>
+            </div>
+            <div class="card-glow gold-glow" aria-hidden="true"></div>
+            <div class="card-accent-line gold-accent-line" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Enhanced Senior Journey Progress Bar -->
+        <div class="progress-section" aria-label="Countdown journey progress">
+          <div class="progress-meta">
+            <div class="progress-meta-left">
+              <span class="progress-meta-icon" aria-hidden="true">🎓</span>
+              <span class="progress-title">Senior Year Journey</span>
+            </div>
+            <div class="progress-badge">
+              <span class="progress-value">{{ progressPercent() }}%</span>
+              <span class="progress-badge-label">Completed</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-track" role="progressbar" [attr.aria-valuenow]="progressPercent()" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar-fill" [style.width.%]="progressPercent()"></div>
+          </div>
+        </div>
+
+        <!-- Action Navigation Buttons -->
+        <div class="action-buttons">
+          <a routerLink="/memories" class="btn-primary-glow">
+            <span>Explore Memories Gallery</span>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a routerLink="/students" class="btn-secondary-glass">
+            <span>Meet The Class of 2027</span>
+          </a>
+          <a routerLink="/" class="btn-ghost-sleek">
+            <span>Enter Website</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- PHOTO SHOWCASE: MOMENTS THAT DEFINE US                  -->
+      <!-- ======================================================== -->
+      <section class="showcase-section" aria-labelledby="showcase-heading">
+        <div class="section-badge-center">
+          <span class="kicker">CAPTURED MEMORIES</span>
+          <h2 id="showcase-heading" class="showcase-title serif">The Moments That Shape Our Story</h2>
+          <p class="showcase-sub">From our first day together to the final exam paper, every smile is etched into JLS history.</p>
+        </div>
+
+        <div class="photo-cards-grid">
+          @for (photo of featuredMemories; track photo.imageSrc) {
+            <article class="photo-card">
+              <div class="photo-img-wrap">
+                <img [src]="photo.imageSrc" [alt]="photo.title" loading="lazy" />
+                <div class="photo-overlay">
+                  <span class="photo-tag">{{ photo.tag }}</span>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <h3 class="photo-title">{{ photo.title }}</h3>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- EDITORIAL STORY PILLARS                                 -->
+      <!-- ======================================================== -->
+      <section class="story-section" aria-labelledby="story-heading">
+        <div class="story-header">
+          <span class="story-kicker">THE FINAL CHAPTER</span>
+          <h2 id="story-heading" class="story-title serif">Every Second Defines Our Legacy</h2>
+          <p class="story-desc">
+            Thanaweya Amma marks the ultimate transition from high school to university life. This countdown tracks our collective journey towards our final exam day at JLS.
+          </p>
+        </div>
+
+        <div class="story-pillars">
+          <div class="pillar-card">
+            <div class="pillar-num serif">01</div>
+            <h3 class="pillar-title">Unbreakable Bonds</h3>
+            <p class="pillar-text">
+              Years of shared classrooms, late-night study sessions, inside jokes, and shared ambition have shaped our class into a lifelong family.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-num serif">02</div>
+            <h3 class="pillar-title">Relentless Drive</h3>
+            <p class="pillar-text">
+              From challenging mock exams to final revision papers, every hour invested today paves the path to our future universities and careers.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-num serif">03</div>
+            <h3 class="pillar-title">The Grand Finale</h3>
+            <p class="pillar-text">
+              When the final exam bell rings on July 21, 2027, an era of hard work concludes and the story of our graduating class officially begins.
+            </p>
+          </div>
+        </div>
+
+        <!-- JLS Signature -->
+        <div class="jls-signature-wrap">
+          <div class="signature-line" aria-hidden="true"></div>
+          <div class="signature-text">
+            <span>JLS SENIORS</span>
+            <span class="sig-dot">•</span>
+            <span class="sig-gold">CLASS OF 2027</span>
+            <span class="sig-dot">•</span>
+            <span>FOREVER UNITED</span>
+          </div>
+          <div class="signature-line" aria-hidden="true"></div>
+        </div>
+      </section>
+    } @else {
+      <!-- ======================================================== -->
+      <!-- ZERO MOMENT: OFFICIALLY SENIORS CELEBRATION STATE        -->
+      <!-- ======================================================== -->
+      <section class="celebration-section" aria-labelledby="celebration-heading">
+        <!-- Gold Celebration Confetti Particles -->
+        <div class="celebration-canvas" aria-hidden="true">
+          <span class="gold-confetti c-1"></span>
+          <span class="gold-confetti c-2"></span>
+          <span class="gold-confetti c-3"></span>
+          <span class="gold-confetti c-4"></span>
+          <span class="gold-confetti c-5"></span>
+          <span class="gold-confetti c-6"></span>
+          <span class="gold-confetti c-7"></span>
+          <span class="gold-confetti c-8"></span>
+          <span class="gold-confetti c-9"></span>
+          <span class="gold-confetti c-10"></span>
+          <span class="gold-confetti c-11"></span>
+          <span class="gold-confetti c-12"></span>
+        </div>
+
+        <div class="celebration-content">
+          <div class="grad-crest" aria-hidden="true">🎓</div>
+
+          <div class="celebration-badge">
+            {{ config.celebration.batchTitle }}
+          </div>
+
+          <h1 id="celebration-heading" class="celebration-headline serif">
+            {{ config.celebration.headline }}
+          </h1>
+
+          <p class="celebration-tagline serif">
+            "{{ config.celebration.tagline }}"
+          </p>
+
+          <p class="celebration-reflection">
+            {{ config.celebration.reflection }}
+          </p>
+
+          <div class="celebration-actions">
+            <a routerLink="/memories" class="btn-primary-glow pulse-btn">
+              <span>{{ config.celebration.memoriesCta }}</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a routerLink="/students" class="btn-secondary-glass">
+              <span>View Class of 2027</span>
+            </a>
+            <a routerLink="/" class="btn-ghost-sleek">
+              <span>Return to Website</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+</main>

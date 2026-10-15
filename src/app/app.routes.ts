@@ -9,6 +9,8 @@ import { TeachersPage } from './teachers-page/teachers-page';
 export const routes: Routes = [
 { path: '', component: HomePage, title: 'JLS Seniors 2027' },
 
+{ path: 'countdown', loadComponent: () => import('./countdown/countdown-page/countdown-page.component').then(m => m.CountdownPageComponent), title: 'The Final Countdown | JLS Seniors 2027' },
+
 { path: 'students', component: StudentsPage, title: 'Students | JLS Seniors 2027' },
 
 { path: 'students/:slug', component: StudentProfilePage, title: 'Student Profile | JLS Seniors 2027' },

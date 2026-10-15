@@ -1,0 +1,62 @@
+<aside class="countdown-banner" role="complementary" aria-label="Final Examination Countdown Banner">
+  <div class="banner-inner">
+    @if (!isCompleted()) {
+      <!-- Left side: Brand Identifier with live pulse -->
+      <a routerLink="/countdown" class="banner-brand" aria-label="Open full countdown experience">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="banner-title">{{ config.banner.label }}</span>
+        <span class="banner-badge">2027</span>
+      </a>
+
+      <!-- Center: Clear, high-contrast, larger countdown digits -->
+      <a routerLink="/countdown" class="banner-timer-link" aria-label="Open full countdown experience">
+        <div class="banner-timer" aria-live="off" [attr.aria-label]="days() + ' days, ' + hours() + ' hours, ' + minutes() + ' minutes, ' + seconds() + ' seconds remaining'">
+          <div class="timer-segment">
+            <span class="segment-value">{{ days() }}</span>
+            <span class="segment-label">DAYS</span>
+          </div>
+          <span class="segment-sep">:</span>
+          <div class="timer-segment">
+            <span class="segment-value">{{ hours() }}</span>
+            <span class="segment-label">HOURS</span>
+          </div>
+          <span class="segment-sep">:</span>
+          <div class="timer-segment">
+            <span class="segment-value">{{ minutes() }}</span>
+            <span class="segment-label">MINS</span>
+          </div>
+          <span class="segment-sep">:</span>
+          <div class="timer-segment sec-segment">
+            <span class="segment-value">{{ seconds() }}</span>
+            <span class="segment-label">SECS</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right: Refined Navy & Gold CTA -->
+      <div class="banner-actions">
+        <a routerLink="/countdown" class="banner-cta" aria-label="View dedicated countdown page">
+          <span>{{ config.banner.ctaText }}</span>
+          <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    } @else {
+      <!-- Completion / Zero Moment Banner State -->
+      <div class="banner-completed-wrap">
+        <span class="celebration-sparkle" aria-hidden="true">🎓</span>
+        <span class="completed-text">WE'RE OFFICIALLY SENIORS!</span>
+        <span class="completed-subtext">Class of 2027</span>
+      </div>
+      <div class="banner-actions">
+        <a routerLink="/countdown" class="banner-cta celebrate-cta" aria-label="Open graduation celebration">
+          <span>CELEBRATE</span>
+          <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    }
+  </div>
+</aside>

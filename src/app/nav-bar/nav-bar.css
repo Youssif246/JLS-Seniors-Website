@@ -4,10 +4,10 @@
 
 .navbar {
     position: fixed;
-    top: 0;
+    top: var(--countdown-banner-height, 42px);
     left: 0;
     width: 100%;
-    padding: 18px 0;
+    padding: 13px 0;
     background: rgba(253, 251, 247, 0.98);
     /* Subtle glass background */
     backdrop-filter: blur(15px);
@@ -102,9 +102,32 @@
   font-weight: 600 !important;
 }
 
+.countdown-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(200, 169, 106, 0.12);
+  border: 1px solid rgba(200, 169, 106, 0.3);
+}
+
+.countdown-nav-link:hover {
+  background: rgba(200, 169, 106, 0.22);
+  border-color: rgba(200, 169, 106, 0.5);
+}
+
+.nav-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-color, #D4AF37);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 @media (max-width: 900px) {
     .navbar {
-        padding: 12px 0;
+        padding: 9px 0;
     }
 
     .nav-container {
