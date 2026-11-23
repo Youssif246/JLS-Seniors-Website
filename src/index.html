@@ -69,30 +69,7 @@
         <div class="loader-logo">JLS<span>'27</span></div>
       </div>
       <div class="loader-text">Seniors</div>
-      <div class="loader-subtext ready" id="loader-subtext">Class of 2027 • Senior Year</div>
-
-      <!-- Two Entry Buttons beneath existing animation - visible immediately -->
-      <div class="preloader-actions visible" id="preloader-actions">
-        <button type="button" class="intro-btn intro-btn-primary" id="btn-intro-countdown" aria-label="The Final Countdown - Every second brings us closer">
-          <div class="intro-btn-content">
-            <span class="intro-btn-title">THE FINAL COUNTDOWN</span>
-            <span class="intro-btn-sub">Every second brings us closer.</span>
-          </div>
-          <svg class="intro-btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M7 15l5-5-5-5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-
-        <button type="button" class="intro-btn intro-btn-secondary" id="btn-intro-enter" aria-label="Enter the website - Explore our memories">
-          <div class="intro-btn-content">
-            <span class="intro-btn-title">ENTER THE WEBSITE</span>
-            <span class="intro-btn-sub">Explore our memories.</span>
-          </div>
-          <svg class="intro-btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M7 15l5-5-5-5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
+      <div class="loader-subtext" id="loader-subtext">Class of 2027 • Senior Year</div>
     </div>
   </div>
 
@@ -133,7 +110,7 @@
     window.addEventListener('locationchange', refreshAOS);
 
     // Function to hide the preloader with original split animation
-    const hidePreloader = (callback) => {
+    const hidePreloader = () => {
       const preloader = document.getElementById('insane-preloader');
 
       if (preloader && !preloader.classList.contains('loaded')) {
@@ -141,52 +118,22 @@
 
         // wait for split animation
         setTimeout(() => {
-          if (typeof callback === 'function') callback();
           preloader.remove();
         }, 1200);
-      } else if (typeof callback === 'function') {
-        callback();
       }
     };
 
-    // Reveal the two buttons immediately from the start
-    const revealIntroButtons = () => {
-      const actions = document.getElementById('preloader-actions');
-      const subtext = document.getElementById('loader-subtext');
-      if (subtext) {
-        subtext.textContent = 'Class of 2027 • Senior Year';
-        subtext.classList.add('ready');
-      }
-      if (actions) {
-        actions.classList.add('visible');
-        actions.removeAttribute('aria-hidden');
-      }
-    };
-
-    // Button event listeners
-    const btnCountdown = document.getElementById('btn-intro-countdown');
-    if (btnCountdown) {
-      btnCountdown.addEventListener('click', function () {
-        hidePreloader(() => {
-          if (window.location.pathname !== '/countdown') {
-            window.location.href = '/countdown';
-          }
-        });
+    // Remove preloader automatically after animation / page load
+    if (document.readyState === 'complete') {
+      setTimeout(hidePreloader, 1200);
+    } else {
+      window.addEventListener('load', function () {
+        setTimeout(hidePreloader, 1200);
       });
     }
 
-    const btnEnter = document.getElementById('btn-intro-enter');
-    if (btnEnter) {
-      btnEnter.addEventListener('click', function () {
-        hidePreloader();
-      });
-    }
-
-    // Execute immediately so buttons are ready and visible from frame 1
-    revealIntroButtons();
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', revealIntroButtons);
-    }
+    // Failsafe
+    setTimeout(hidePreloader, 6000);
   </script>
 </body>
 
