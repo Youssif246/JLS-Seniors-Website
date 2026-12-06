@@ -43,7 +43,7 @@ export class StudentsData {
   getSearchedStudents(query: string) {
     const cleanQuery = query.trim().toLowerCase();
     return this.studentsServiceData.filter(s =>
-      s.Name.trim().toLowerCase().includes(cleanQuery)
+      (s.Name || '').trim().toLowerCase().includes(cleanQuery)
     )
   } 
 }

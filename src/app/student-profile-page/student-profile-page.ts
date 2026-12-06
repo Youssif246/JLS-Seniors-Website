@@ -17,26 +17,51 @@ export class StudentProfilePage {
   studentImages: any[] = []
   studentData: any
   studentSlug: string = ""
+  isLoading: boolean = true
 
   ngOnInit() {
     this.loadStudentProfile();
   }
 
   loadStudentProfile(): void {
-    this.studentSlug = this.route.snapshot.paramMap.get('slug')!
+    this.studentSlug = this.route.snapshot.paramMap.get('slug') || '';
     if (this.students.studentsServiceData.length > 0) {
-      this.studentData = this.students.getSpecificStudent(this.studentSlug)
+      this.studentData = this.students.getSpecificStudent(this.studentSlug);
+      this.isLoading = false;
+      if (this.studentData) {
+        this.loadStudentImages();
+      }
     } else {
-      this.students.getStudents().subscribe((data: any) => {
-        this.students.studentsServiceData = data
-        this.studentData = this.students.getSpecificStudent(this.studentSlug)
-        this.cdr.detectChanges();
-      })
+      this.isLoading = true;
+      this.students.getStudents().subscribe({
+        next: (data: any) => {
+          this.students.studentsServiceData = Array.isArray(data) ? data : [];
+          this.studentData = this.students.getSpecificStudent(this.studentSlug);
+          this.isLoading = false;
+          if (this.studentData) {
+            this.loadStudentImages();
+          }
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        }
+      });
     }
-    this.students.getStudentImages(this.studentSlug).subscribe((response: any) => {
-      this.studentImages = response.resources
-      this.cdr.detectChanges();
-    })
+  }
+
+  loadStudentImages(): void {
+    this.students.getStudentImages(this.studentSlug).subscribe({
+      next: (response: any) => {
+        this.studentImages = response?.resources || [];
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.studentImages = [];
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   getImageUrl(image: any) {

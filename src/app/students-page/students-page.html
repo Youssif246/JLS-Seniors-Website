@@ -14,23 +14,53 @@
       </div>
     </div>
 
-    <div class="grid-container" *ngIf="students.length > 0; else loader">
-      <a class="student-card" *ngFor="let student of students" [routerLink]="['/students',student.Slug]" >
-        <div class="card-inner">
-          <div class="image-wrapper">
-            <img [src]="student.ProfileImage"
-              [alt]="student.Name" class="student-img" loading="lazy" />
-            <div class="card-overlay">
-              <span class="view-text">View Profile</span>
+    <ng-container *ngIf="!isLoading; else loader">
+      <div class="grid-container" *ngIf="students.length > 0; else emptyState">
+        <a class="student-card" *ngFor="let student of students" [routerLink]="['/students',student.Slug]" >
+          <div class="card-inner">
+            <div class="image-wrapper">
+              <img [src]="student.ProfileImage"
+                [alt]="student.Name" class="student-img" loading="lazy" />
+              <div class="card-overlay">
+                <span class="view-text">View Profile</span>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="student-name">{{ student.Name }}</h3>
+              <p class="student-tag">{{ student.Nickname }}</p>
             </div>
           </div>
-          <div class="card-info">
-            <h3 class="student-name">{{ student.Name }}</h3>
-            <p class="student-tag">{{ student.Nickname }}</p>
+        </a>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="no-results" role="status" aria-live="polite">
+          <div class="no-results-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8.5" y1="8.5" x2="13.5" y2="13.5"></line>
+              <line x1="13.5" y1="8.5" x2="8.5" y2="13.5"></line>
+            </svg>
           </div>
+          <ng-container *ngIf="hasError; else notFoundMessage">
+            <h2 class="no-results-title">Unable to load students</h2>
+            <p class="no-results-subtitle">Please check your connection and try again.</p>
+            <button type="button" class="reset-search-btn" (click)="loadStudents()">Try Again</button>
+          </ng-container>
+          <ng-template #notFoundMessage>
+            <h2 class="no-results-title">Student not found</h2>
+            <p class="no-results-subtitle" *ngIf="query.trim(); else noStudentsAvailable">
+              No student matched "<span>{{ query.trim() }}</span>". Try checking the spelling or searching another name.
+            </p>
+            <ng-template #noStudentsAvailable>
+              <p class="no-results-subtitle">No students are available right now.</p>
+            </ng-template>
+            <button type="button" class="reset-search-btn" *ngIf="query.trim()" (click)="clearSearch()">Show All Students</button>
+          </ng-template>
         </div>
-      </a>
-    </div>
+      </ng-template>
+    </ng-container>
   </div>
 </section>
 
